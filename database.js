@@ -2,21 +2,22 @@ require("dotenv").config();
 
 const mysql = require("mysql2");
 
-const db = mysql.createConnection({
-    host : process.env.DB_HOST,
-    user : process.env.DB_USER,
-    password : process.env.DB_PASSWORD,
-    database : process.env.DB_NAME,
-    port : process.env.DB_PORT   
+// Create database connection pool
+const db = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: Number(process.env.DB_PORT),
+
+    ssl: {
+       minVersion: "TLSv1.2"
+    },
+
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0
 });
 
-db.connect(function(err){
-    if(err){
-        console.log("unsuccessfully not connected no database");
-        console.log(err.message);
-    }
-    else{
-        console.log("successfully connected to database");
-    }
-})
+// Export database connection
 module.exports = db;
