@@ -3,7 +3,7 @@ const express = require("express");
 const db = require("./database");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.DB_PORT || 3000;
 
 // Middleware
 app.use(express.json());
@@ -54,6 +54,6 @@ app.post("/students", (req, res) => {
 });
 
 // START SERVER
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
